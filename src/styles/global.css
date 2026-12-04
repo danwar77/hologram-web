@@ -1444,6 +1444,15 @@ p {
   user-select: none;
 }
 
+.gallery-frame-portrait img {
+  height: 88%;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
 .gallery-scan {
   position: absolute;
   inset: -20% -35%;

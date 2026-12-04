@@ -38,6 +38,14 @@ const railItems = [
 
 const galleryItems = [
   {
+    alt: "Jugador de Padel Dreams arqueando la espalda al preparar un remate",
+    description: "Captura de la animación del remate de pádel en Unreal Engine, vista de perfil a cámara lenta.",
+    kicker: "Unreal Engine",
+    src: `${import.meta.env.BASE_URL}gallery/padel-dreams-remate.png`,
+    title: "Padel Dreams: Remate",
+    portrait: true,
+  },
+  {
     alt: "Diseño web e-commerce Artinatur con producto natural para articulaciones",
     description: "Landing e-commerce para marca natural con narrativa premium, producto protagonista y llamadas a compra.",
     kicker: "Web Commerce",
@@ -287,12 +295,12 @@ function GalleryProjection() {
         <div className="gallery-ghost gallery-ghost-left">
           <img src={galleryItems[previousIndex].src} alt="" aria-hidden="true" />
         </div>
-        <figure className="gallery-frame">
+        <figure className={item.portrait ? "gallery-frame gallery-frame-portrait" : "gallery-frame"}>
           <img 
             src={item.src} 
             alt={item.alt} 
-            width="1920" 
-            height="1080" 
+            width={item.portrait ? 813 : 1920}
+            height={item.portrait ? 918 : 1080}
             onClick={openModal}
           />
           <span className="gallery-scan" aria-hidden="true" />
