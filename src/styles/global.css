@@ -1498,6 +1498,60 @@ p {
   font-size: clamp(0.72rem, 0.9vw, 0.92rem);
 }
 
+.gallery-video-button {
+  justify-self: start;
+  margin-top: 5px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--cyan);
+  border-radius: 6px;
+  background: #092337;
+  color: #f7fdff;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.gallery-video-button:hover,
+.gallery-video-button:focus-visible {
+  background: #17435c;
+}
+
+.gallery-video-dialog {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 46px 12px 12px;
+  border: 1px solid var(--edge-soft);
+  border-radius: 12px;
+  background: #061322;
+  color: #f7fdff;
+}
+
+.gallery-video-dialog::backdrop {
+  background: rgba(2, 5, 10, 0.9);
+}
+
+.gallery-video-dialog video {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 86px);
+  background: #000;
+}
+
+.gallery-video-close {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
 .gallery-ghost {
   top: 18%;
   bottom: 18%;

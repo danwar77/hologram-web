@@ -24,7 +24,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const navItems = ["Servicios", "Proceso", "Trabajo", "Contacto"];
 
@@ -44,6 +44,7 @@ const galleryItems = [
     src: `${import.meta.env.BASE_URL}gallery/padel-dreams-remate.png`,
     title: "Padel Dreams: Remate",
     portrait: true,
+    video: `${import.meta.env.BASE_URL}gallery/padel-dreams-remate.mp4`,
   },
   {
     alt: "Diseño web e-commerce Artinatur con producto natural para articulaciones",
@@ -262,6 +263,8 @@ function RadarGraph() {
 function GalleryProjection() {
   const [activeImage, setActiveImage] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const videoDialog = useRef<HTMLDialogElement>(null);
   const item = galleryItems[activeImage];
   const nextIndex = (activeImage + 1) % galleryItems.length;
   const previousIndex = (activeImage - 1 + galleryItems.length) % galleryItems.length;
@@ -308,6 +311,18 @@ function GalleryProjection() {
             <span>{item.kicker}</span>
             <strong>{item.title}</strong>
             <p>{item.description}</p>
+            {item.video && (
+              <button
+                className="gallery-video-button"
+                type="button"
+                onClick={() => {
+                  videoDialog.current?.showModal();
+                  setIsVideoOpen(true);
+                }}
+              >
+                Ver vídeo
+              </button>
+            )}
           </figcaption>
         </figure>
         <div className="gallery-ghost gallery-ghost-right">
@@ -341,6 +356,17 @@ function GalleryProjection() {
         </button>
       </div>
       </section>
+
+      {item.video && (
+        <dialog className="gallery-video-dialog" ref={videoDialog} aria-label={item.title} onClose={() => setIsVideoOpen(false)}>
+          <button className="gallery-video-close" type="button" onClick={() => videoDialog.current?.close()} aria-label="Cerrar vídeo">
+            <X size={24} />
+          </button>
+          {isVideoOpen && (
+            <video src={item.video} aria-label="Remate a velocidad normal y a cámara lenta" controls playsInline autoPlay />
+          )}
+        </dialog>
+      )}
 
       {isModalOpen && (
         <div className="image-modal" onClick={closeModal}>
